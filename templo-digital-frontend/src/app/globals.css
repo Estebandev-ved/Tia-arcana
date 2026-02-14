@@ -1,0 +1,511 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+/* ===========================================
+   DESIGN SYSTEM - TEMPLO DIGITAL
+   Paleta mística: púrpuras profundos, negros, dorados
+=========================================== */
+
+:root {
+  /* Colores Primarios - basados en el logo */
+  --primary: #1a0a2e;
+  --primary-light: #3d1a5c;
+  --secondary: #0d0d0d;
+
+  /* Acentos - Púrpura/Magenta del logo */
+  --accent-gold: #d4af37;
+  --accent-gold-light: #f4d160;
+  --accent-silver: #c0c0c0;
+  --accent-purple: #8B5CF6;
+  --accent-fuchsia: #D946EF;
+  --accent-cream: #FAF5E4;
+
+  /* Púrpuras místicos - del logo */
+  --mystic: #6D28D9;
+  --mystic-light: #8B5CF6;
+  --mystic-dark: #4C1D95;
+  --mystic-glow: rgba(139, 92, 246, 0.4);
+
+  /* Texto */
+  --text-light: #f5f5f5;
+  --text-muted: #a0a0a0;
+
+  /* Fondos */
+  --background: #0d0d0d;
+  --background-card: rgba(45, 22, 87, 0.8);
+  --background-glass: rgba(13, 13, 13, 0.7);
+
+  /* Bordes y sombras */
+  --border-subtle: rgba(139, 92, 246, 0.3);
+  --glow-gold: 0 0 20px rgba(212, 175, 55, 0.3);
+  --glow-mystic: 0 0 30px rgba(139, 92, 246, 0.5);
+  --glow-fuchsia: 0 0 25px rgba(217, 70, 239, 0.4);
+}
+
+/* Modos de Accesibilidad */
+:root[data-contrast="high"] {
+  --primary: #000000;
+  --secondary: #000000;
+  --background: #000000;
+  --background-card: #1a1a1a;
+  --text-muted: #e0e0e0;
+  --text-light: #ffffff;
+  --accent-gold: #ffd700;
+  --border-subtle: #ffffff;
+}
+
+:root[data-text="large"] {
+  font-size: 110%;
+}
+
+@theme inline {
+  /* Colores Tailwind personalizados */
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-secondary: var(--secondary);
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-gold-light: var(--accent-gold-light);
+  --color-accent-silver: var(--accent-silver);
+  --color-mystic: var(--mystic);
+  --color-mystic-light: var(--mystic-light);
+  --color-background: var(--background);
+  --color-foreground: var(--text-light);
+
+  /* Tipografías */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+/* ===========================================
+   ESTILOS BASE
+=========================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-light);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+/* Títulos con tipografía Serif */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ===========================================
+   COMPONENTES UTILITARIOS
+=========================================== */
+
+/* Botón dorado principal */
+.btn-gold {
+  background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 100%);
+  color: var(--secondary);
+  font-weight: 600;
+  padding: 0.875rem 2rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  box-shadow: var(--glow-gold);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+}
+
+/* Botón secundario (plateado) */
+.btn-silver {
+  background: transparent;
+  border: 1px solid var(--accent-silver);
+  color: var(--accent-silver);
+  padding: 0.875rem 2rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.btn-silver:hover {
+  background: var(--accent-silver);
+  color: var(--secondary);
+}
+
+/* Cards con glassmorphism */
+.card-mystic {
+  background: var(--background-card);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+}
+
+.card-mystic:hover {
+  border-color: var(--accent-gold);
+  box-shadow: var(--glow-mystic);
+  transform: translateY(-4px);
+}
+
+/* Glow effect para elementos destacados */
+.glow-gold {
+  box-shadow: var(--glow-gold);
+}
+
+.glow-mystic {
+  box-shadow: var(--glow-mystic);
+}
+
+/* Gradiente de fondo místico */
+.bg-mystic-gradient {
+  background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+}
+
+/* Estrellas animadas (para hero) */
+.stars-bg {
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, var(--accent-gold), transparent),
+    radial-gradient(2px 2px at 40px 70px, var(--accent-silver), transparent),
+    radial-gradient(1px 1px at 90px 40px, var(--accent-gold-light), transparent),
+    radial-gradient(2px 2px at 130px 80px, var(--accent-gold), transparent),
+    radial-gradient(1px 1px at 160px 120px, var(--accent-silver), transparent);
+  background-size: 200px 200px;
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Animación fade in */
+.fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================================
+   SCROLLBAR PERSONALIZADA
+=========================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mystic);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}
+
+/* ===========================================
+   ANIMACIONES ADICIONALES
+=========================================== */
+
+/* Efecto flotante suave */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Pulso con glow */
+.pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.6), 0 0 60px rgba(217, 70, 239, 0.3);
+  }
+}
+
+/* Efecto shimmer para textos */
+.shimmer {
+  background: linear-gradient(90deg,
+      var(--accent-purple) 0%,
+      var(--accent-fuchsia) 50%,
+      var(--accent-purple) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Shimmer Dorado */
+.shimmer-gold {
+  background: linear-gradient(90deg,
+      var(--accent-gold) 0%,
+      var(--accent-gold-light) 50%,
+      var(--accent-gold) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+/* Botón Borde Dorado */
+.btn-outline-gold {
+  background: transparent;
+  border: 1px solid var(--accent-gold);
+  color: var(--accent-gold);
+  padding: 0.875rem 2rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-outline-gold:hover {
+  background: rgba(212, 175, 55, 0.1);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+  transform: translateY(-2px);
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+}
+
+/* Entrada desde la izquierda */
+.slide-in-left {
+  animation: slideInLeft 0.6s ease-out forwards;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Entrada desde la derecha */
+.slide-in-right {
+  animation: slideInRight 0.6s ease-out forwards;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Entrada con escala */
+.scale-in {
+  animation: scaleIn 0.5s ease-out forwards;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Rotación suave continua */
+.rotate-slow {
+  animation: rotateSlow 20s linear infinite;
+}
+
+@keyframes rotateSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Borde animado con gradiente */
+.border-glow {
+  position: relative;
+}
+
+.border-glow::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(45deg, var(--accent-purple), var(--accent-fuchsia), var(--accent-purple));
+  background-size: 300% 300%;
+  animation: borderGlow 4s ease infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+}
+
+@keyframes borderGlow {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Botón con efecto de onda */
+.btn-mystic {
+  background: linear-gradient(135deg, var(--mystic) 0%, var(--accent-fuchsia) 100%);
+  color: white;
+  font-weight: 600;
+  padding: 0.875rem 2rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-mystic::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-mystic:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-mystic:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-fuchsia);
+}
+
+/* Partículas de fondo */
+.particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particles::before,
+.particles::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--accent-purple);
+  border-radius: 50%;
+  box-shadow:
+    50px 100px var(--accent-fuchsia),
+    150px 200px var(--accent-purple),
+    250px 50px var(--accent-gold),
+    350px 150px var(--accent-fuchsia),
+    450px 250px var(--accent-purple),
+    100px 300px var(--accent-gold);
+  animation: float 8s ease-in-out infinite;
+}
+
+.particles::after {
+  width: 3px;
+  height: 3px;
+  animation-delay: -4s;
+  animation-duration: 10s;
+}
+
+/* ===========================================
+   UTILIDADES 3D (Para DailyCard)
+=========================================== */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
